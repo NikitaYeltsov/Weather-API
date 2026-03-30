@@ -1,0 +1,130 @@
+# 🌤 Skycast — Weather Dashboard
+
+Single-page weather app for checking conditions in any city worldwide. Real data, no signup, no dependencies.
+
+---
+
+## 🛠 Technology
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
+![REST API](https://img.shields.io/badge/REST_API-wttr.in-00C853?style=flat)
+
+| Technology | Usage |
+|---|---|
+| **HTML5** | Semantic markup and document structure |
+| **CSS3** | Grid, Flexbox, custom properties, animations, responsive design |
+| **JavaScript (ES6+)** | Fetch API, async/await, Promise, DOM manipulation |
+| **REST API** | wttr.in — public weather API, JSON response |
+| **Google Fonts** | Syne + Space Mono via CDN |
+
+---
+
+## ✨ Features
+
+- 🔍 Search weather by city name anywhere in the world
+- 🌡 Current temperature with **°C / °F** toggle
+- 🤔 Feels-like temperature
+- 💨 Wind, humidity, pressure, visibility
+- 🌅 Sunrise and sunset times
+- ☀️ UV index with visual indicator
+- 📅 3-day weather forecast
+- ⏱ Live clock in header
+- 📱 Responsive design (mobile + desktop)
+
+---
+
+## 📁 Project structure
+
+```
+weather-dashboard/
+├── index.html   — app markup
+├── style.css    — all styles
+├── app.js       — logic and API handling
+└── README.md    — documentation
+```
+
+---
+
+## 🚀 How to run
+
+No registration or API key required.
+
+1. Download all files into one folder
+2. Open `index.html` with **Live Server** in VS Code
+
+> Live Server extension: VS Code → Extensions → search "Live Server" by Ritwick Dey → Install → right-click `index.html` → "Open with Live Server"
+
+Or open `index.html` by double-clicking it in your browser.
+
+---
+
+## 📡 API
+
+The app uses **[wttr.in](https://wttr.in)** — free public weather REST API.
+
+```
+GET https://wttr.in/{city}?format=j1
+```
+
+The response is JSON and includes:
+- Current conditions
+- 3-day forecast
+- Sunrise/sunset and UV index data
+
+No key, no signup — just `fetch()`.
+
+---
+
+## 🧠 Key JS concepts
+
+```js
+// Async weather fetch
+async function fetchWeather(city) {
+  const res = await fetch(`https://wttr.in/${city}?format=j1`);
+  const data = await res.json();
+  // ...render data in DOM
+}
+
+// Error handling
+try {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('City not found');
+} catch (err) {
+  showError(err.message);
+}
+```
+
+---
+
+## 🎨 CSS highlights
+
+```css
+/* Theme variables */
+:root {
+  --bg: #0a0a0f;
+  --accent: #c8ff00;
+}
+
+/* Fade-up animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 600px) { ... }
+```
+
+---
+
+## ❓ Troubleshooting
+
+**White screen / no data** → use Live Server, not file:// in browser (fetch is blocked from local files).
+
+**City not found** → use English city names: `Moscow`, `New York`, `Kyiv`, `Oslo`.
+
+---
+
+*Vanilla JS · No frameworks · No dependencies · wttr.in API*
